@@ -1,0 +1,546 @@
+{
+ "source": "Versilian Community Sample Library (VCSL), CC0 1.0",
+ "groups": {
+  "snare": {
+   "layers": 6,
+   "takes": [
+    {
+     "file": "snare_L1_rr1.wav",
+     "layer": 0,
+     "source": "snare3_ppp_rr1.wav",
+     "seconds": 0.281
+    },
+    {
+     "file": "snare_L1_rr2.wav",
+     "layer": 0,
+     "source": "snare3_ppp_rr2.wav",
+     "seconds": 0.222
+    },
+    {
+     "file": "snare_L1_rr3.wav",
+     "layer": 0,
+     "source": "snare3_ppp_rr3.wav",
+     "seconds": 0.319
+    },
+    {
+     "file": "snare_L2_rr1.wav",
+     "layer": 1,
+     "source": "snare3_pp_rr1.wav",
+     "seconds": 0.318
+    },
+    {
+     "file": "snare_L2_rr2.wav",
+     "layer": 1,
+     "source": "snare3_pp_rr2.wav",
+     "seconds": 0.224
+    },
+    {
+     "file": "snare_L3_rr1.wav",
+     "layer": 2,
+     "source": "snare3_p_rr1.wav",
+     "seconds": 0.392
+    },
+    {
+     "file": "snare_L3_rr2.wav",
+     "layer": 2,
+     "source": "snare3_p_rr2.wav",
+     "seconds": 0.437
+    },
+    {
+     "file": "snare_L3_rr3.wav",
+     "layer": 2,
+     "source": "snare3_p_rr3.wav",
+     "seconds": 0.457
+    },
+    {
+     "file": "snare_L3_rr4.wav",
+     "layer": 2,
+     "source": "snare3_p_rr4.wav",
+     "seconds": 0.308
+    },
+    {
+     "file": "snare_L4_rr1.wav",
+     "layer": 3,
+     "source": "snare3_mp_rr1.wav",
+     "seconds": 0.41
+    },
+    {
+     "file": "snare_L5_rr1.wav",
+     "layer": 4,
+     "source": "snare3_f_rr1.wav",
+     "seconds": 0.538
+    },
+    {
+     "file": "snare_L5_rr2.wav",
+     "layer": 4,
+     "source": "snare3_f_rr2.wav",
+     "seconds": 0.73
+    },
+    {
+     "file": "snare_L6_rr1.wav",
+     "layer": 5,
+     "source": "snare3_fff_rr1.wav",
+     "seconds": 0.9
+    }
+   ],
+   "pitch_hz": 188.4
+  },
+  "rim": {
+   "layers": 2,
+   "takes": [
+    {
+     "file": "rim_L1_rr1.wav",
+     "layer": 0,
+     "source": "snare3_rimshot_f_rr1.wav",
+     "seconds": 0.417
+    },
+    {
+     "file": "rim_L2_rr1.wav",
+     "layer": 1,
+     "source": "snare3_rimshot_ff_rr1.wav",
+     "seconds": 0.471
+    }
+   ]
+  },
+  "click": {
+   "layers": 1,
+   "takes": [
+    {
+     "file": "click_L1_rr1.wav",
+     "layer": 0,
+     "source": "snare3_click_rr1.wav",
+     "seconds": 0.3
+    },
+    {
+     "file": "click_L1_rr2.wav",
+     "layer": 0,
+     "source": "snare3_click_rr2.wav",
+     "seconds": 0.202
+    }
+   ]
+  },
+  "tenorH": {
+   "layers": 7,
+   "takes": [
+    {
+     "file": "tenorH_L1_rr1.wav",
+     "layer": 0,
+     "source": "tenorH_pp_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L2_rr1.wav",
+     "layer": 1,
+     "source": "tenorH_p_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L2_rr2.wav",
+     "layer": 1,
+     "source": "tenorH_p_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L2_rr3.wav",
+     "layer": 1,
+     "source": "tenorH_p_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L3_rr1.wav",
+     "layer": 2,
+     "source": "tenorH_mp_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L3_rr2.wav",
+     "layer": 2,
+     "source": "tenorH_mp_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L4_rr1.wav",
+     "layer": 3,
+     "source": "tenorH_mf_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L4_rr2.wav",
+     "layer": 3,
+     "source": "tenorH_mf_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L4_rr3.wav",
+     "layer": 3,
+     "source": "tenorH_mf_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L5_rr1.wav",
+     "layer": 4,
+     "source": "tenorH_f_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L5_rr2.wav",
+     "layer": 4,
+     "source": "tenorH_f_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L5_rr3.wav",
+     "layer": 4,
+     "source": "tenorH_f_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr1.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr2.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr3.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr4.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr4.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr5.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr5.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L6_rr6.wav",
+     "layer": 5,
+     "source": "tenorH_ff_rr6.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L7_rr1.wav",
+     "layer": 6,
+     "source": "tenorH_fff_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L7_rr2.wav",
+     "layer": 6,
+     "source": "tenorH_fff_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L7_rr3.wav",
+     "layer": 6,
+     "source": "tenorH_fff_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorH_L7_rr4.wav",
+     "layer": 6,
+     "source": "tenorH_fff_rr4.wav",
+     "seconds": 1.2
+    }
+   ],
+   "pitch_hz": 112.4
+  },
+  "tenorL": {
+   "layers": 7,
+   "takes": [
+    {
+     "file": "tenorL_L1_rr1.wav",
+     "layer": 0,
+     "source": "tenor_ppp_rr1.wav",
+     "seconds": 1.015
+    },
+    {
+     "file": "tenorL_L2_rr1.wav",
+     "layer": 1,
+     "source": "tenor_mp_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L3_rr1.wav",
+     "layer": 2,
+     "source": "tenor_pp_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L3_rr2.wav",
+     "layer": 2,
+     "source": "tenor_pp_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L3_rr3.wav",
+     "layer": 2,
+     "source": "tenor_pp_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L3_rr4.wav",
+     "layer": 2,
+     "source": "tenor_pp_rr4.wav",
+     "seconds": 1.037
+    },
+    {
+     "file": "tenorL_L4_rr1.wav",
+     "layer": 3,
+     "source": "tenor_mf_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L4_rr2.wav",
+     "layer": 3,
+     "source": "tenor_mf_rr2.wav",
+     "seconds": 1.048
+    },
+    {
+     "file": "tenorL_L4_rr3.wav",
+     "layer": 3,
+     "source": "tenor_mf_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L4_rr4.wav",
+     "layer": 3,
+     "source": "tenor_mf_rr4.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L5_rr1.wav",
+     "layer": 4,
+     "source": "tenor_f_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L5_rr2.wav",
+     "layer": 4,
+     "source": "tenor_f_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L6_rr1.wav",
+     "layer": 5,
+     "source": "tenor_ff_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L6_rr2.wav",
+     "layer": 5,
+     "source": "tenor_ff_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L6_rr3.wav",
+     "layer": 5,
+     "source": "tenor_ff_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L7_rr1.wav",
+     "layer": 6,
+     "source": "tenor_fff_rr1.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L7_rr2.wav",
+     "layer": 6,
+     "source": "tenor_fff_rr2.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L7_rr3.wav",
+     "layer": 6,
+     "source": "tenor_fff_rr3.wav",
+     "seconds": 1.2
+    },
+    {
+     "file": "tenorL_L7_rr4.wav",
+     "layer": 6,
+     "source": "tenor_fff_rr4.wav",
+     "seconds": 1.2
+    }
+   ],
+   "pitch_hz": 88.2
+  },
+  "bass": {
+   "layers": 6,
+   "takes": [
+    {
+     "file": "bass_L1_rr1.wav",
+     "layer": 0,
+     "source": "bdrum_muted_ppp_rr1.wav",
+     "seconds": 0.78
+    },
+    {
+     "file": "bass_L1_rr2.wav",
+     "layer": 0,
+     "source": "bdrum_muted_ppp_rr2.wav",
+     "seconds": 0.52
+    },
+    {
+     "file": "bass_L2_rr1.wav",
+     "layer": 1,
+     "source": "bdrum_muted_pp_rr1.wav",
+     "seconds": 0.928
+    },
+    {
+     "file": "bass_L2_rr2.wav",
+     "layer": 1,
+     "source": "bdrum_muted_pp_rr2.wav",
+     "seconds": 0.598
+    },
+    {
+     "file": "bass_L2_rr3.wav",
+     "layer": 1,
+     "source": "bdrum_muted_pp_rr3.wav",
+     "seconds": 0.638
+    },
+    {
+     "file": "bass_L3_rr1.wav",
+     "layer": 2,
+     "source": "bdrum_muted_mp_rr1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "bass_L3_rr2.wav",
+     "layer": 2,
+     "source": "bdrum_muted_mp_rr2.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "bass_L4_rr1.wav",
+     "layer": 3,
+     "source": "bdrum_muted_mf_rr1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "bass_L5_rr1.wav",
+     "layer": 4,
+     "source": "bdrum_muted_ff_rr1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "bass_L6_rr1.wav",
+     "layer": 5,
+     "source": "bdrum_muted_fff_rr1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "bass_L6_rr2.wav",
+     "layer": 5,
+     "source": "bdrum_muted_fff_rr2.wav",
+     "seconds": 1.6
+    }
+   ],
+   "pitch_hz": 96.9
+  },
+  "crash": {
+   "layers": 4,
+   "takes": [
+    {
+     "file": "crash_L1_rr1.wav",
+     "layer": 0,
+     "source": "cymbal_crash1_pp1.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L1_rr2.wav",
+     "layer": 0,
+     "source": "cymbal_crash1_pp2.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L2_rr1.wav",
+     "layer": 1,
+     "source": "cymbal_crash1_mp1.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L2_rr2.wav",
+     "layer": 1,
+     "source": "cymbal_crash1_mp2.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L3_rr1.wav",
+     "layer": 2,
+     "source": "cymbal_crash1_mf1.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L3_rr2.wav",
+     "layer": 2,
+     "source": "cymbal_crash1_mf2.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L4_rr1.wav",
+     "layer": 3,
+     "source": "cymbal_crash1_ff2.wav",
+     "seconds": 4.5
+    },
+    {
+     "file": "crash_L4_rr2.wav",
+     "layer": 3,
+     "source": "cymbal_crash1_ff3.wav",
+     "seconds": 4.5
+    }
+   ]
+  },
+  "choke": {
+   "layers": 1,
+   "takes": [
+    {
+     "file": "choke_L1_rr1.wav",
+     "layer": 0,
+     "source": "cymbal_crash1_short1.wav",
+     "seconds": 1.0
+    },
+    {
+     "file": "choke_L1_rr2.wav",
+     "layer": 0,
+     "source": "cymbal_crash1_short2.wav",
+     "seconds": 1.0
+    }
+   ]
+  },
+  "tap": {
+   "layers": 3,
+   "takes": [
+    {
+     "file": "tap_L1_rr1.wav",
+     "layer": 0,
+     "source": "susCymb1_hit_stick_pp1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "tap_L2_rr1.wav",
+     "layer": 1,
+     "source": "susCymb1_hit_stick_mp1.wav",
+     "seconds": 1.6
+    },
+    {
+     "file": "tap_L3_rr1.wav",
+     "layer": 2,
+     "source": "susCymb1_hit_stick_f1.wav",
+     "seconds": 1.6
+    }
+   ]
+  }
+ }
+}

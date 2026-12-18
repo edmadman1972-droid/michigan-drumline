@@ -1,0 +1,9 @@
+# Copy to cmake-build-config.local.cmake and set your paths.
+# The SDK is a free download (needs a Reason Studios developer account):
+#   https://developer.reasonstudios.com/downloads/rack-extension-sdk
+# macOS default:   /Users/Shared/ReasonStudios/JukeboxSDK_4.6.0/SDK
+# Windows default: C:/Users/Public/Documents/ReasonStudios/JukeboxSDK_4.6.0/SDK
+set(RE_SDK_ROOT       "C:/Users/Public/Documents/ReasonStudios/JukeboxSDK_4.6.0/SDK")
+set(RE_2D_RENDER_ROOT "C:/Users/Public/Documents/ReasonStudios/JukeboxSDK_4.6.0/RE2DRender")
+# set(RE_RECON_EXECUTABLE "C:/Program Files/Reason Studios/Recon 13/Recon.exe")
+set(RE_SDK_VERSION "4.6.0")

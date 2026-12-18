@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<JukeboxPatch version="2.0"  deviceProductID="com.yourname.MichiganDrumline"  deviceVersion="1.0.0d1" >
+    <DeviceNameInEnglish>
+        Michigan Drumline
+    </DeviceNameInEnglish>
+    <Properties>
+        <Object name="custom_properties" >
+            <Value property="master"  type="number" >
+                0.8
+            </Value>
+            <Value property="sec_bass"  type="number" >
+                0.85
+            </Value>
+            <Value property="sec_snare"  type="number" >
+                0.8
+            </Value>
+            <Value property="sec_tenor"  type="number" >
+                0.75
+            </Value>
+            <Value property="sec_cymbal"  type="number" >
+                0.6
+            </Value>
+            <Value property="tune"  type="number" >
+                12.0
+            </Value>
+            <Value property="tension"  type="number" >
+                0.75
+            </Value>
+            <Value property="humanize"  type="number" >
+                0.5
+            </Value>
+            <Value property="kit_source"  type="number" >
+                0.0
+            </Value>
+            <Value property="vel_sens"  type="number" >
+                0.85
+            </Value>
+            <Value property="vel_curve"  type="number" >
+                0.5
+            </Value>
+            <Value property="fill_style"  type="number" >
+                0.0
+            </Value>
+            <Value property="fill_length"  type="number" >
+                2.0
+            </Value>
+            <Value property="fill_timing"  type="number" >
+                0.0
+            </Value>
+            <Value property="fill_intensity"  type="number" >
+                0.8
+            </Value>
+            <Value property="fill_accent"  type="number" >
+                0.6
+            </Value>
+            <Value property="fill_hit"  type="number" >
+                1.0
+            </Value>
+            <Value property="cadence_on"  type="number" >
+                0.0
+            </Value>
+            <Value property="cadence_pattern"  type="number" >
+                0.0
+            </Value>
+            <Value property="players_bass"  type="number" >
+                0.0
+            </Value>
+            <Value property="players_snare"  type="number" >
+                5.0
+            </Value>
+            <Value property="players_tenor"  type="number" >
+                2.0
+            </Value>
+            <Value property="players_cym"  type="number" >
+                2.0
+            </Value>
+            <Value property="tightness"  type="number" >
+                0.8
+            </Value>
+            <Value property="rev_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="rev_freeze"  type="number" >
+                0.0
+            </Value>
+            <Value property="rev_mix"  type="number" >
+                0.22
+            </Value>
+            <Value property="rev_size"  type="number" >
+                0.6
+            </Value>
+            <Value property="rev_decay"  type="number" >
+                0.5
+            </Value>
+            <Value property="rev_tone"  type="number" >
+                0.6
+            </Value>
+            <Value property="rev_predelay"  type="number" >
+                0.08
+            </Value>
+            <Value property="rev_lowcut"  type="number" >
+                0.6
+            </Value>
+            <Value property="bass1_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass1_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="bass1_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass2_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass2_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="bass2_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass3_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass3_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="bass3_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass4_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass4_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="bass4_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass5_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="bass5_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="bass5_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="snare_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="snare_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="snare_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="rim_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="rim_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="rim_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="click_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="click_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="click_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="buzz_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="buzz_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="buzz_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor1_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor1_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="tenor1_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor2_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor2_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="tenor2_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor3_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor3_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="tenor3_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor4_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="tenor4_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="tenor4_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="spock1_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="spock1_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="spock1_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="spock2_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="spock2_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="spock2_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="crash_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="crash_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="crash_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="choke_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="choke_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="choke_smp"  type="number" >
+                1.0
+            </Value>
+            <Value property="tap_on"  type="number" >
+                1.0
+            </Value>
+            <Value property="tap_level"  type="number" >
+                0.8
+            </Value>
+            <Value property="tap_smp"  type="number" >
+                1.0
+            </Value>
+        </Object>
+    </Properties>
+</JukeboxPatch>

@@ -1,0 +1,19 @@
+Factory recordings for Michigan Drumline.
+
+Source: Versilian Community Sample Library (VCSL) by Versilian Studios LLC
+        https://github.com/sgossner/VCSL
+License: Creative Commons CC0 1.0 Universal (public domain dedication) - see LICENSE.txt.
+         "You can do whatever you want with these sounds (even make commercial software),
+          no royalties, no credit, no special terms." (VCSL README)
+
+Recordings used (trimmed, attack-aligned, converted to mono 44.1 kHz 16-bit, strength layers
+re-balanced by tools/prepare_samples.py):
+  snare_*  : Legacy Snares/drum3_marching  (marching snare, 6 strength layers)
+  rim_*    : Legacy Snares/drum3_marching  (rimshots)
+  click_*  : Legacy Snares/drum3_marching  (stick clicks)
+  tenorH_* : Legacy Toms/tenor_higher      (retuned to Tenor 1, Tenor 2, Spock 1, Spock 2)
+  tenorL_* : Legacy Toms/tenor_lower       (retuned to Tenor 3, Tenor 4)
+  bass_*   : Bass Drum 3 - Legacy, muted   (retuned to the 5 pitched basses)
+  crash_*  : Clash Cymbals 1
+  choke_*  : Clash Cymbals 1 (short)
+  tap_*    : Suspended Cymbal 1 (stick hits)
