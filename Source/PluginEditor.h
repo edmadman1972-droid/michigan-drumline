@@ -75,8 +75,11 @@ private:
     juce::OwnedArray<SoundStrip> strips;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment>> comboAtts;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> toggleAtts;
-    juce::TextButton fillButton { "FILL" }, stopButton { "STOP" }, dragMidi { "DRAG MIDI" }, dragAudio { "DRAG AUDIO" };
-    bool midiDragged = false, audioDragged = false;
+    juce::TextButton fillButton { "FILL" }, stopButton { "STOP" };
+    // Drag buttons: [0] groove MIDI, [1] groove audio, [2] fill MIDI, [3] fill audio
+    juce::TextButton dragButtons[4] { juce::TextButton ("MIDI"), juce::TextButton ("AUDIO"), juce::TextButton ("MIDI"), juce::TextButton ("AUDIO") };
+    bool dragged[4] { false, false, false, false };
+    juce::File exportFor (int which);
     juce::ComboBox presetBox;
     juce::Rectangle<int> boxes[6];
     juce::Rectangle<int> tempoArea, bandArea, fillLed, cadLed;

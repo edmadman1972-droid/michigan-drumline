@@ -225,26 +225,24 @@ MichiganEditor::MichiganEditor (MichiganProcessor& p) : AudioProcessorEditor (&p
     // Cadence
     toggle ("cadence_on", "CADENCE", juce::Colour (0xff5adc6e));
     combo ("cadence_pattern", "PATTERN");
-    dragMidi.setTooltip ("Drag this into your DAW: the groove with a fill, as MIDI. Click to save it to Music > Michigan Drumline > MIDI.");
-    dragMidi.setColour (juce::TextButton::buttonColourId, juce::Colour (0xff3c3c50));
-    dragMidi.onClick = [this]
+    const char* tips[4] = {
+        "Drag into your DAW: 4 bars of the groove with a fill, as MIDI. Click to save it (Music > Michigan Drumline > MIDI).",
+        "Drag into your DAW: 4 bars of the groove with a fill, as audio with your current sounds. Click to save it (Music > Michigan Drumline > Audio).",
+        "Drag into your DAW: just the fill, as MIDI. It starts on a bar line and its hit lands on the next bar line. Click to save it.",
+        "Drag into your DAW: just the fill, as audio. It starts on a bar line and its hit lands on the next bar line. Click to save it." };
+    for (int i = 0; i < 4; ++i)
     {
-        if (midiDragged) { midiDragged = false; return; }   // that was a drag, not a click
-        auto f = proc.exportGrooveMidi (4);
-        f.revealToUser();
-    };
-    dragMidi.addMouseListener (this, false);
-    addAndMakeVisible (dragMidi);
-    dragAudio.setTooltip ("Drag this into your DAW: the groove with a fill as an audio file, with your current sounds. Click to save it to Music > Michigan Drumline > Audio.");
-    dragAudio.setColour (juce::TextButton::buttonColourId, juce::Colour (0xff3c3c50));
-    dragAudio.onClick = [this]
-    {
-        if (audioDragged) { audioDragged = false; return; }
-        auto f = proc.exportGrooveAudio (4);
-        f.revealToUser();
-    };
-    dragAudio.addMouseListener (this, false);
-    addAndMakeVisible (dragAudio);
+        auto& b = dragButtons[i];
+        b.setTooltip (tips[i]);
+        b.setColour (juce::TextButton::buttonColourId, juce::Colour (0xff3c3c50));
+        b.onClick = [this, i]
+        {
+            if (dragged[i]) { dragged[i] = false; return; }   // that was a drag, not a click
+            exportFor (i).revealToUser();
+        };
+        b.addMouseListener (this, false);
+        addAndMakeVisible (b);
+    }
     stopButton.setTooltip ("Stops the groove, any fill and every ringing sound.");
     stopButton.getProperties().set ("stop", true);
     stopButton.onClick = [this] { proc.requestStop(); };
@@ -300,8 +298,8 @@ void MichiganEditor::resized()
     place ("cadence_on", 548, 96, 192, 40);
     cadLed = { 637, 142, 14, 14 };
     placeCombo ("cadence_pattern", 548, 168, 192);
-    dragMidi.setBounds (548, 266, 192, 32);
-    dragAudio.setBounds (548, 304, 192, 32);
+    for (int i = 0; i < 4; ++i)   // columns: groove, fill only; rows: MIDI, audio
+        dragButtons[i].setBounds (548 + (i / 2) * 100, 276 + (i % 2) * 34, 92, 30);
 
     const int kw = 62, kh = 84;
     place ("sec_bass", 778, 96, kw, kh); place ("sec_snare", 840, 96, kw, kh); place ("sec_tenor", 902, 96, kw, kh); place ("sec_cymbal", 964, 96, kw, kh);
@@ -346,7 +344,10 @@ void MichiganEditor::paint (juce::Graphics& g)
     g.drawText ("SOUND", 778, 196, 248, 16, juce::Justification::centred);
     g.drawText ("hold C#3 to groove", 548, 232, 192, 16, juce::Justification::centred);
     g.drawText ("FILL PLAYING  -  or play C3", 84, 329, 150, 16, juce::Justification::centredLeft);
-    g.drawText ("drag into your DAW", 548, 338, 192, 16, juce::Justification::centred);
+    g.drawText ("drag into your DAW", 548, 344, 192, 16, juce::Justification::centred);
+    g.setColour (gold); g.setFont (juce::FontOptions (11.5f, juce::Font::bold));
+    g.drawText ("DRAG GROOVE", 548, 258, 92, 16, juce::Justification::centred);
+    g.drawText ("DRAG FILL", 648, 258, 92, 16, juce::Justification::centred);
 
     if (logo.isValid())
     {
@@ -374,18 +375,19 @@ void MichiganEditor::paint (juce::Graphics& g)
 
 void MichiganEditor::mouseDrag (const juce::MouseEvent& e)
 {
-    if (e.eventComponent == &dragMidi && e.getDistanceFromDragStart() > 8 && ! midiDragged)
-    {
-        midiDragged = true;
-        auto f = proc.exportGrooveMidi (4);
-        if (f.existsAsFile()) juce::DragAndDropContainer::performExternalDragDropOfFiles ({ f.getFullPathName() }, false, this);
-    }
-    if (e.eventComponent == &dragAudio && e.getDistanceFromDragStart() > 8 && ! audioDragged)
-    {
-        audioDragged = true;
-        auto f = proc.exportGrooveAudio (4);
-        if (f.existsAsFile()) juce::DragAndDropContainer::performExternalDragDropOfFiles ({ f.getFullPathName() }, false, this);
-    }
+    for (int i = 0; i < 4; ++i)
+        if (e.eventComponent == &dragButtons[i] && e.getDistanceFromDragStart() > 8 && ! dragged[i])
+        {
+            dragged[i] = true;
+            auto f = exportFor (i);
+            if (f.existsAsFile()) juce::DragAndDropContainer::performExternalDragDropOfFiles ({ f.getFullPathName() }, false, this);
+        }
+}
+
+juce::File MichiganEditor::exportFor (int which)
+{
+    const bool fillOnly = which >= 2;
+    return (which % 2 == 0) ? proc.exportGrooveMidi (4, fillOnly) : proc.exportGrooveAudio (4, fillOnly);
 }
 
 void MichiganEditor::timerCallback()

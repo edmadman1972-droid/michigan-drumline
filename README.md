@@ -32,8 +32,9 @@ GitHub rebuilds the installer every time the code changes. All builds are listed
 - **FILL**: plays a fill that suits your song's tempo (slow, mid or fast style) and, with **Land on 1**, ends right on the next bar with a full-line **hit on the one**. Every press is different.
 - **CADENCE**: six grooves (Slow Drag, Stand Tune, Cadence A, Cadence B, Battle 1, Battle 2). **Auto** picks one from the tempo. Turn it on with the CADENCE button, or hold **C#3** in your track to play it only where you want it. Fills break out of the groove and back in.
 - **STOP**: stops everything the plugin is playing: the groove, any fill, and every ringing drum, cymbal and reverb tail. It also turns CADENCE off.
-- **DRAG MIDI**: drag this button onto a track in your DAW to get 4 bars of the groove with a fill as MIDI you can edit. Click it to save the file instead (Music > Michigan Drumline > MIDI).
-- **DRAG AUDIO**: the same 4 bars as a finished audio file (24-bit WAV) with your current sounds, section size, reverb and your own samples. Drag it onto an audio track, or click to save it (Music > Michigan Drumline > Audio). It uses the tempo shown in the plugin.
+- **DRAG GROOVE** (MIDI / AUDIO): drag onto a track in your DAW to get 4 bars of the groove with a fill landing at the end. MIDI gives notes you can edit, and AUDIO gives a finished 24-bit WAV with your current sounds, section size, reverb and samples. Click instead of dragging to save the file (Music > Michigan Drumline > MIDI or Audio).
+- **DRAG FILL** (MIDI / AUDIO): just the fill and its hit. The file starts on a bar line and the hit lands exactly on the next bar line (two bars later for a 2-bar fill). Drop it at the start of the bar *before* where you want the fill to land. Each drag makes a new fill, so drag again for a different one.
+- The drags use the tempo shown in the plugin, so they match your song.
 - **SECTION SIZE**: how many players hit each drum (up to 12 snares). **TIGHTNESS** sets how closely they line up.
 - **SECTIONS**: a level for each section, plus Tune, Tension and Master.
 - **VELOCITY & FEEL**: how much velocity matters, the velocity curve, and humanize.
@@ -44,7 +45,11 @@ GitHub rebuilds the installer every time the code changes. All builds are listed
   - The knob sets its level.
   - **Drag an audio file onto the box** (or click the box) to use your own sample. Right-click the box to remove it.
   - **SAMPLE** switches between your sample and the built-in sound.
-- **PRESET** (top right): Init, Stadium Saturday, Practice Room, Stand Tune, Battle of the Bands, Deep Basses, Field Show.
+- **PRESET** (top right), 23 presets:
+  - **Big stadium sounds:** Stadium Saturday, Homecoming, Halftime Show, Field Show, Tunnel Entrance.
+  - **Battle:** Battle of the Bands, Fifth Quarter, Zero Quarter, Stand Battle.
+  - **Grooves:** Stand Tune, Drum Major Strut, Street Beat, Parade Route, Ballad Feel, Loose Pep Band.
+  - **Character:** Crispy Snares, Boom Line, Deep Basses, Small Line, Band Room, Practice Room, Synth Line, Init.
 - **STADIUM REVERB**: Mix, Size, Decay, Tone, Pre-Delay and Low Cut. **REVERB** off cuts the tail instantly, and **FREEZE** holds it.
 
 ## The drum recordings

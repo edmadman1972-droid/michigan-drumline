@@ -52,9 +52,10 @@ public:
     void clearUserSample (int inst);                          // message thread
     juce::String userSampleName (int inst) const;
     // Writes the groove + a fill as a MIDI file (to drag into the DAW). Returns the file.
-    juce::File exportGrooveMidi (int bars);
-    // Renders the same groove + fill to a WAV file with the current sounds and settings.
-    juce::File exportGrooveAudio (int bars);
+    // fillOnly: just the fill and its hit, starting on a bar line with the hit on the next one.
+    juce::File exportGrooveMidi (int bars, bool fillOnly = false);
+    // Renders the same groove + fill (or the fill alone) to a WAV file with the current sounds.
+    juce::File exportGrooveAudio (int bars, bool fillOnly = false);
 
     std::atomic<float> shownTempo { 120.0f };
     std::atomic<int>   shownBand { 1 };

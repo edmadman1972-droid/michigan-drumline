@@ -57,6 +57,51 @@ const std::vector<Preset>& presets()
         { "Field Show", { {"rev_mix", 0.35f}, {"rev_size", 1.0f}, {"rev_decay", 4.5f}, {"rev_predelay", 70.0f},
                           {"rev_lowcut", 300.0f}, {"players_snare", 8}, {"players_tenor", 4}, {"players_cym", 4},
                           {"tightness", 0.75f}, {"cadence_pattern", 3} } },
+        { "Homecoming", { {"rev_mix", 0.32f}, {"rev_size", 0.95f}, {"rev_decay", 3.8f}, {"rev_predelay", 50.0f},
+                          {"rev_lowcut", 260.0f}, {"players_bass", 2}, {"players_snare", 10}, {"players_tenor", 5},
+                          {"players_cym", 4}, {"tightness", 0.88f}, {"tension", 0.82f}, {"cadence_pattern", 3},
+                          {"fill_intensity", 0.9f} } },
+        { "Fifth Quarter", { {"tension", 0.9f}, {"players_snare", 9}, {"players_tenor", 4}, {"players_cym", 3},
+                             {"tightness", 0.9f}, {"fill_style", 3}, {"fill_intensity", 1.0f}, {"fill_accent", 0.95f},
+                             {"cadence_pattern", 5}, {"rev_mix", 0.18f}, {"rev_size", 0.7f}, {"rev_decay", 1.8f} } },
+        { "Zero Quarter", { {"tension", 0.88f}, {"players_bass", 2}, {"players_snare", 8}, {"players_tenor", 4},
+                            {"tightness", 0.92f}, {"cadence_pattern", 6}, {"fill_style", 3}, {"fill_length", 3},
+                            {"fill_intensity", 1.0f}, {"rev_mix", 0.24f}, {"rev_size", 0.85f}, {"rev_decay", 2.8f} } },
+        { "Stand Battle", { {"tension", 0.95f}, {"players_snare", 8}, {"players_tenor", 3}, {"players_cym", 2},
+                            {"tightness", 0.95f}, {"cadence_pattern", 6}, {"fill_style", 3}, {"fill_length", 1},
+                            {"fill_accent", 1.0f}, {"rev_mix", 0.16f}, {"rev_size", 0.6f}, {"rev_decay", 1.6f},
+                            {"sec_snare", 0.9f} } },
+        { "Halftime Show", { {"rev_mix", 0.34f}, {"rev_size", 1.0f}, {"rev_decay", 4.0f}, {"rev_predelay", 60.0f},
+                             {"rev_lowcut", 280.0f}, {"players_snare", 9}, {"players_tenor", 4}, {"players_cym", 4},
+                             {"fill_length", 3}, {"cadence_pattern", 4}, {"tightness", 0.82f} } },
+        { "Parade Route", { {"rev_mix", 0.10f}, {"rev_size", 0.45f}, {"rev_decay", 1.0f}, {"rev_predelay", 15.0f},
+                            {"players_snare", 6}, {"players_tenor", 3}, {"players_cym", 3}, {"tightness", 0.7f},
+                            {"humanize", 0.65f}, {"cadence_pattern", 4} } },
+        { "Tunnel Entrance", { {"rev_mix", 0.42f}, {"rev_size", 0.8f}, {"rev_decay", 5.5f}, {"rev_predelay", 30.0f},
+                               {"rev_tone", 0.45f}, {"rev_lowcut", 220.0f}, {"cadence_pattern", 1}, {"fill_style", 1},
+                               {"players_snare", 8}, {"players_tenor", 4} } },
+        { "Band Room", { {"rev_mix", 0.08f}, {"rev_size", 0.15f}, {"rev_decay", 0.5f}, {"rev_predelay", 0.0f},
+                         {"players_bass", 1}, {"players_snare", 2}, {"players_tenor", 1}, {"players_cym", 1},
+                         {"humanize", 0.4f} } },
+        { "Drum Major Strut", { {"cadence_pattern", 1}, {"fill_style", 1}, {"fill_length", 1}, {"tension", 0.7f},
+                                {"sec_bass", 1.0f}, {"players_bass", 2}, {"players_snare", 6}, {"rev_mix", 0.26f},
+                                {"rev_size", 0.8f}, {"rev_decay", 2.8f} } },
+        { "Street Beat", { {"cadence_pattern", 4}, {"humanize", 0.7f}, {"tightness", 0.72f}, {"rev_mix", 0.12f},
+                           {"rev_size", 0.4f}, {"rev_decay", 1.1f}, {"players_snare", 4}, {"players_tenor", 2},
+                           {"players_cym", 2} } },
+        { "Crispy Snares", { {"tension", 1.0f}, {"sec_snare", 1.0f}, {"players_snare", 10}, {"tightness", 0.95f},
+                             {"sec_bass", 0.7f}, {"rev_mix", 0.2f}, {"rev_tone", 0.75f}, {"rev_size", 0.7f} } },
+        { "Boom Line", { {"sec_bass", 1.0f}, {"players_bass", 3}, {"tension", 0.5f}, {"rev_lowcut", 400.0f},
+                         {"sec_snare", 0.7f}, {"sec_tenor", 0.65f}, {"cadence_pattern", 3}, {"rev_mix", 0.22f} } },
+        { "Small Line", { {"players_bass", 1}, {"players_snare", 2}, {"players_tenor", 1}, {"players_cym", 1},
+                          {"tightness", 0.8f}, {"rev_mix", 0.18f}, {"rev_size", 0.5f}, {"rev_decay", 1.5f} } },
+        { "Ballad Feel", { {"fill_style", 1}, {"fill_length", 1}, {"fill_intensity", 0.6f}, {"fill_accent", 0.45f},
+                           {"humanize", 0.4f}, {"cadence_pattern", 1}, {"rev_mix", 0.3f}, {"rev_size", 0.85f},
+                           {"rev_decay", 3.2f}, {"vel_sens", 1.0f} } },
+        { "Loose Pep Band", { {"tightness", 0.35f}, {"humanize", 0.85f}, {"players_snare", 7}, {"players_tenor", 3},
+                              {"players_cym", 3}, {"cadence_pattern", 2}, {"rev_mix", 0.2f}, {"rev_size", 0.65f} } },
+        { "Synth Line", { {"kit_source", 1}, {"players_snare", 6}, {"rev_mix", 0.25f}, {"rev_size", 0.8f},
+                          {"rev_decay", 2.6f}, {"tension", 0.8f} } },
     };
     return p;
 }
@@ -408,12 +453,13 @@ void MichiganProcessor::setStateInformation (const void* data, int size)
 // ---------------------------------------------------------------------------
 // Drag MIDI: the groove with a fill landing on the last bar, as a MIDI file
 // ---------------------------------------------------------------------------
-juce::File MichiganProcessor::exportGrooveMidi (int bars)
+juce::File MichiganProcessor::exportGrooveMidi (int bars, bool fillOnly)
 {
     const EngineParams p = readParams();
     ConductorParams cp;
     cp.fill = p.fill; cp.fill.humanize = p.humanize; cp.fill.timing = kTimingLand;
-    cp.cadenceOn = true; cp.cadencePattern = p.cadencePattern;
+    cp.cadenceOn = ! fillOnly; cp.cadencePattern = p.cadencePattern;
+    if (fillOnly) bars = (p.fill.lengthBeats + 3) / 4;          // the bar(s) the fill sits in
     const double bpm = juce::jlimit (40.0, 240.0, (double) shownTempo.load());
     Conductor c; c.setParams (cp);
 
@@ -422,7 +468,7 @@ juce::File MichiganProcessor::exportGrooveMidi (int bars)
     juce::MidiMessageSequence seq;
     Strike strikes[Conductor::kMaxStrikes];
     const double total = bars * 4.0;
-    const double fillAt = total - 4.0 - cp.fill.lengthBeats + 0.5;   // press during the bar before the last
+    const double fillAt = fillOnly ? 0.0 : total - 4.0 - cp.fill.lengthBeats + 0.5;   // press during the bar before the last
     bool pressed = false;
     for (double ppq = 0.0; ppq < total + 1.0; ppq += ppqPerBlock)
     {
@@ -435,7 +481,7 @@ juce::File MichiganProcessor::exportGrooveMidi (int bars)
             if (at >= total + 0.25) continue;               // keep the final hit, nothing after it
             const int note = noteForInst (strikes[i].inst);
             const auto vel = (juce::uint8) juce::jlimit (1, 127, (int) std::lround (strikes[i].vel * 127.0f));
-            const double tick = at * ticksPerQuarter;
+            const double tick = std::max (0.0, at) * ticksPerQuarter;
             seq.addEvent (juce::MidiMessage::noteOn (10, note, vel), tick);
             seq.addEvent (juce::MidiMessage::noteOff (10, note), tick + 60.0);
         }
@@ -449,7 +495,7 @@ juce::File MichiganProcessor::exportGrooveMidi (int bars)
 
     auto dir = juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("Michigan Drumline").getChildFile ("MIDI");
     dir.createDirectory();
-    const juce::String patternName = kPatterns[cp.cadencePattern == 0 ? 0 : cp.cadencePattern].replace (" ", "");
+    const juce::String patternName = fillOnly ? "Fill" : kPatterns[cp.cadencePattern].replace (" ", "");
     auto file = dir.getNonexistentChildFile ("Michigan Drumline " + patternName + " " + juce::String ((int) std::lround (bpm)) + "bpm", ".mid");
     juce::FileOutputStream out (file);
     if (out.openedOk()) mf.writeTo (out);
@@ -468,7 +514,7 @@ void MichiganProcessor::requestStop()
 // ---------------------------------------------------------------------------
 // Drag AUDIO: the groove with a fill, rendered with the current sounds to a WAV file
 // ---------------------------------------------------------------------------
-juce::File MichiganProcessor::exportGrooveAudio (int bars)
+juce::File MichiganProcessor::exportGrooveAudio (int bars, bool fillOnly)
 {
     const double sr = 48000.0;
     auto e = std::make_unique<Engine>();               // a separate engine: the live one keeps playing
@@ -488,12 +534,13 @@ juce::File MichiganProcessor::exportGrooveAudio (int bars)
             e->setSample (i, s);
         }
     EngineParams p = readParams();
-    p.cadenceOn = true; p.fill.timing = kTimingLand;
+    p.cadenceOn = ! fillOnly; p.fill.timing = kTimingLand;
     e->setParams (p);
+    if (fillOnly) bars = (p.fill.lengthBeats + 3) / 4;          // the bar(s) the fill sits in
 
     const double bpm = juce::jlimit (40.0, 240.0, (double) shownTempo.load());
     const double total = bars * 4.0;
-    const double fillAt = std::max (0.0, total - 4.0 - p.fill.lengthBeats + 0.5);
+    const double fillAt = fillOnly ? 0.0 : std::max (0.0, total - 4.0 - p.fill.lengthBeats + 0.5);
     const int tail = (int) (sr * 2.5);
     const int length = (int) std::ceil ((total + 0.25) * 60.0 / bpm * sr) + tail;
     juce::AudioBuffer<float> out (2, length);
@@ -516,7 +563,7 @@ juce::File MichiganProcessor::exportGrooveAudio (int bars)
 
     auto dir = juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("Michigan Drumline").getChildFile ("Audio");
     dir.createDirectory();
-    const juce::String patternName = kPatterns[p.cadencePattern].replace (" ", "");
+    const juce::String patternName = fillOnly ? "Fill" : kPatterns[p.cadencePattern].replace (" ", "");
     auto file = dir.getNonexistentChildFile ("Michigan Drumline " + patternName + " " + juce::String ((int) std::lround (bpm)) + "bpm", ".wav");
     juce::WavAudioFormat wav;
     if (auto w = std::unique_ptr<juce::AudioFormatWriter> (wav.createWriterFor (new juce::FileOutputStream (file), sr, 2, 24, {}, 0)))
