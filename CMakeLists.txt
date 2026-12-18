@@ -28,11 +28,16 @@ juce_add_plugin(MichiganDrumline
     PLUGIN_MANUFACTURER_CODE   Otcd
     PLUGIN_CODE                Mdl1
     VST3_CATEGORIES            Instrument Drum
+    ICON_BIG                   "${CMAKE_CURRENT_LIST_DIR}/Resources/Images/outcold_logo_1024.png"
     FORMATS                    VST3 AU Standalone)
 
 # The factory drum recordings (CC0, Versilian Community Sample Library)
 file(GLOB KIT_WAVS CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/Resources/Kit/*.wav")
 juce_add_binary_data(MichiganDrumlineKit SOURCES ${KIT_WAVS})
+
+# Outcold Records logo (shown in the plugin window)
+juce_add_binary_data(MichiganDrumlineArt HEADER_NAME ArtData.h NAMESPACE ArtData
+    SOURCES "${CMAKE_CURRENT_LIST_DIR}/Resources/Images/outcold_logo.png")
 
 target_sources(MichiganDrumline PRIVATE
     Source/PluginProcessor.cpp
@@ -49,6 +54,7 @@ target_compile_definitions(MichiganDrumline PUBLIC
 target_link_libraries(MichiganDrumline
     PRIVATE
         MichiganDrumlineKit
+        MichiganDrumlineArt
         juce::juce_audio_utils
         juce::juce_dsp
     PUBLIC

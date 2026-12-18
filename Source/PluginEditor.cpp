@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "ArtData.h"
 
 using namespace mdcol;
 
@@ -199,6 +200,7 @@ juce::TextButton* MichiganEditor::toggle (const juce::String& id, const juce::St
 MichiganEditor::MichiganEditor (MichiganProcessor& p) : AudioProcessorEditor (&p), proc (p)
 {
     setLookAndFeel (&look);
+    logo = juce::ImageCache::getFromMemory (ArtData::outcold_logo_png, ArtData::outcold_logo_pngSize);
     auto knob = [&] (const char* id, const char* text, bool small = false)
     {
         auto* k = knobs.add (new LabelledKnob (proc.apvts, id, text, small));
@@ -258,6 +260,8 @@ void MichiganEditor::resized()
     { place (id + "#title", x, y, w, 16); place (id, x, y + 17, w, 26); };
 
     presetBox.setBounds (kW - 290, 16, 270, 28);
+    logoSmall = { kW - 430, 3, 52, 52 };
+    logoBig = { 1112, 418, 112, 112 };
     // boxes: fill, fill settings, cadence, sound, reverb, section size/feel
     boxes[0] = { 10, 66, 230, 334 };  boxes[1] = { 248, 66, 272, 334 }; boxes[2] = { 528, 66, 232, 334 };
     boxes[3] = { 768, 66, 262, 334 }; boxes[4] = { 1038, 66, 192, 334 }; boxes[5] = { 10, 408, 1220, 150 };
@@ -302,6 +306,8 @@ void MichiganEditor::paint (juce::Graphics& g)
     g.setFont (juce::FontOptions (30.0f, juce::Font::bold)); g.drawText ("MICHIGAN DRUMLINE", 20, 10, 420, 38, juce::Justification::centredLeft);
     g.setColour (cream); g.setFont (juce::FontOptions (18.0f)); g.drawText ("HBCU STYLE", 400, 14, 200, 32, juce::Justification::centredLeft);
     g.setColour (dim); g.setFont (juce::FontOptions (12.0f)); g.drawText ("PRESET", kW - 360, 16, 64, 28, juce::Justification::centredRight);
+    if (logo.isValid())
+        g.drawImage (logo, logoSmall.toFloat(), juce::RectanglePlacement::centred);
 
     const char* titles[] = { "TEMPO FROM DAW", "FILL SETTINGS", "CADENCE (GROOVE)", "SECTIONS", "STADIUM REVERB", "SECTION SIZE (PLAYERS)                                                                    VELOCITY & FEEL" };
     for (int i = 0; i < 6; ++i)
@@ -318,6 +324,13 @@ void MichiganEditor::paint (juce::Graphics& g)
     g.drawText ("or play C3", 22, 366, 206, 16, juce::Justification::centred);
     g.drawText ("drag into your DAW", 548, 338, 192, 16, juce::Justification::centred);
     g.drawText ("F1 = all basses together", 548, 256, 192, 16, juce::Justification::centred);
+
+    if (logo.isValid())
+    {
+        g.drawImage (logo, logoBig.toFloat(), juce::RectanglePlacement::centred);
+        g.setColour (dim); g.setFont (juce::FontOptions (10.5f));
+        g.drawText ("by Outcold Records", logoBig.getX() - 20, logoBig.getBottom() + 2, logoBig.getWidth() + 40, 14, juce::Justification::centred);
+    }
 
     // tempo display + band lights
     g.setColour (juce::Colour (0xff080a08)); g.fillRoundedRectangle (tempoArea.toFloat(), 6.0f);

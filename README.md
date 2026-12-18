@@ -1,5 +1,7 @@
 # Michigan Drumline
 
+<img src="Resources/Images/outcold_logo.png" width="120" align="right" alt="Outcold Records">
+
 An HBCU-style marching drumline instrument by Outcold Records: five pitched bass drums, a marching snare, quint tenors with spocks, and clash cymbals. It plays real drum recordings, has a **FILL** button that follows your song's tempo, six **cadence grooves**, **section size** controls from one player up to a full line, a **stadium reverb**, and a strip where you can switch any sound on or off or drop in your own samples. It builds as a VST3 and an AU plugin for Mac, plus a standalone app.
 
 ![Michigan Drumline](docs/preview.png)

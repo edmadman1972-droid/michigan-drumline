@@ -80,6 +80,8 @@ private:
     juce::ComboBox presetBox;
     juce::Rectangle<int> boxes[6];
     juce::Rectangle<int> tempoArea, bandArea, fillLed, cadLed;
+    juce::Image logo;                       // Outcold Records
+    juce::Rectangle<int> logoSmall, logoBig;
     std::map<juce::String, juce::Component*> byId;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MichiganEditor)
