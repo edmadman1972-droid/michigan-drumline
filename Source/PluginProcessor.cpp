@@ -262,6 +262,7 @@ void MichiganProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mi
         }
     engine->setTransport (playing, ppq, bpm, beatsPerBar);
 
+    if (stopRequested.exchange (false)) { engine->reset(); fillRequested.store (false); }
     if (fillRequested.exchange (false) && ! engine->fillActive()) engine->triggerFill();
     const int aud = auditionInst.exchange (-1);
     if (aud >= 0) engine->noteOn (noteForInst (aud), 110);
@@ -452,6 +453,74 @@ juce::File MichiganProcessor::exportGrooveMidi (int bars)
     auto file = dir.getNonexistentChildFile ("Michigan Drumline " + patternName + " " + juce::String ((int) std::lround (bpm)) + "bpm", ".mid");
     juce::FileOutputStream out (file);
     if (out.openedOk()) mf.writeTo (out);
+    return file;
+}
+
+// ---------------------------------------------------------------------------
+// STOP
+// ---------------------------------------------------------------------------
+void MichiganProcessor::requestStop()
+{
+    if (auto* p = apvts.getParameter ("cadence_on")) p->setValueNotifyingHost (0.0f);
+    stopRequested.store (true);
+}
+
+// ---------------------------------------------------------------------------
+// Drag AUDIO: the groove with a fill, rendered with the current sounds to a WAV file
+// ---------------------------------------------------------------------------
+juce::File MichiganProcessor::exportGrooveAudio (int bars)
+{
+    const double sr = 48000.0;
+    auto e = std::make_unique<Engine>();               // a separate engine: the live one keeps playing
+    e->init ((float) sr);
+    for (int i = 0; i < kNumFactorySlots; ++i)
+    {
+        if (factory[(size_t) i].empty()) continue;
+        SampleSlot s; s.loaded = true; s.channels = 1; s.sampleRate = factoryRate[(size_t) i];
+        s.frames = (int64_t) factory[(size_t) i].size(); s.read = &readFactory; s.ctx = this; s.slotIndex = i;
+        e->setFactorySample (i, s);
+    }
+    for (int i = 0; i < kNumInst; ++i)
+        if (auto u = userOwned[(size_t) i])
+        {
+            SampleSlot s; s.loaded = true; s.channels = u->audio.getNumChannels(); s.sampleRate = u->sampleRate;
+            s.frames = u->audio.getNumSamples(); s.read = &readUser; s.ctx = u.get(); s.slotIndex = i;
+            e->setSample (i, s);
+        }
+    EngineParams p = readParams();
+    p.cadenceOn = true; p.fill.timing = kTimingLand;
+    e->setParams (p);
+
+    const double bpm = juce::jlimit (40.0, 240.0, (double) shownTempo.load());
+    const double total = bars * 4.0;
+    const double fillAt = std::max (0.0, total - 4.0 - p.fill.lengthBeats + 0.5);
+    const int tail = (int) (sr * 2.5);
+    const int length = (int) std::ceil ((total + 0.25) * 60.0 / bpm * sr) + tail;
+    juce::AudioBuffer<float> out (2, length);
+    out.clear();
+    bool pressed = false, stopped = false;
+    double ppq = 0.0;
+    for (int pos = 0; pos < length; pos += 64)
+    {
+        const int n = std::min (64, length - pos);
+        e->setTransport (true, ppq, bpm, 4);
+        if (! pressed && ppq >= fillAt) { e->triggerFill(); pressed = true; }
+        if (! stopped && ppq >= total + 0.25) { p.cadenceOn = false; e->setParams (p); stopped = true; }   // end after the hit
+        e->render (out.getWritePointer (0, pos), out.getWritePointer (1, pos), n);
+        ppq += n * bpm / 60.0 / sr;
+    }
+    // trim the silent end of the tail
+    int last = length - 1;
+    while (last > 0 && std::abs (out.getSample (0, last)) < 1.0e-4f && std::abs (out.getSample (1, last)) < 1.0e-4f) --last;
+    const int keep = std::min (length, last + (int) (0.05 * sr));
+
+    auto dir = juce::File::getSpecialLocation (juce::File::userMusicDirectory).getChildFile ("Michigan Drumline").getChildFile ("Audio");
+    dir.createDirectory();
+    const juce::String patternName = kPatterns[p.cadencePattern].replace (" ", "");
+    auto file = dir.getNonexistentChildFile ("Michigan Drumline " + patternName + " " + juce::String ((int) std::lround (bpm)) + "bpm", ".wav");
+    juce::WavAudioFormat wav;
+    if (auto w = std::unique_ptr<juce::AudioFormatWriter> (wav.createWriterFor (new juce::FileOutputStream (file), sr, 2, 24, {}, 0)))
+        w->writeFromAudioSampleBuffer (out, 0, keep);
     return file;
 }
 

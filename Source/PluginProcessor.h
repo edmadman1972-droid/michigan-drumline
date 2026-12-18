@@ -46,12 +46,15 @@ public:
     // ---- used by the editor ----
     juce::AudioProcessorValueTreeState apvts;
     void requestFill()                { fillRequested.store (true); }
+    void requestStop();               // stops the groove, fills and every ringing sound
     void audition (int inst)          { auditionInst.store (inst); }
     bool loadUserSample (int inst, const juce::File& file);   // message thread
     void clearUserSample (int inst);                          // message thread
     juce::String userSampleName (int inst) const;
     // Writes the groove + a fill as a MIDI file (to drag into the DAW). Returns the file.
     juce::File exportGrooveMidi (int bars);
+    // Renders the same groove + fill to a WAV file with the current sounds and settings.
+    juce::File exportGrooveAudio (int bars);
 
     std::atomic<float> shownTempo { 120.0f };
     std::atomic<int>   shownBand { 1 };
@@ -85,7 +88,7 @@ private:
     std::vector<std::pair<std::shared_ptr<UserSample>, juce::uint32>> graveyard;   // freed later
     juce::CriticalSection graveyardLock;
 
-    std::atomic<bool> fillRequested { false };
+    std::atomic<bool> fillRequested { false }, stopRequested { false };
     std::atomic<int> auditionInst { -1 };
     int currentProgram = 0;
 

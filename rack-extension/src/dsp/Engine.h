@@ -58,6 +58,8 @@ public:
   void reset() {
     for (auto& vc : voices) vc.active = false;
     conductor.reset();
+    conductor.setCadenceHeld(false);
+    buzzHeld = false;
     reverb.clear();
   }
 
